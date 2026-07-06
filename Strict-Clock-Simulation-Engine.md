@@ -207,3 +207,22 @@ The simulator deliberately favours clarity over biological complexity.
 Its purpose is to produce datasets whose evolutionary history is completely known and reproducible.
 
 Future versions will extend the biological realism by introducing relaxed molecular clocks, alternative substitution models and multiple genes, while preserving the overall architecture established by the _strick clock_ engine.
+
+## Running the Engine
+
+To run the engine, first create a virtual environment. From the root of the project:
+
+```bash
+python -m venv venv
+. venv/bin/activate
+pip install --upgrade pip
+pip install -e .
+```
+
+These commands are correct for MacOS/Linux but may need modification for Windows.
+
+Once the environment has been created and activated, run the engine as follows:
+
+```bash
+python -m strictclock --config "/path/to/config/file.json"
+```
