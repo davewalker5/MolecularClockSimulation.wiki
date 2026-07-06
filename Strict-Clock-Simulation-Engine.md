@@ -15,7 +15,7 @@ The simulator retains the complete evolutionary history, allowing both the final
 
 ## Simulation Workflow
 
-<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/images/strict-clock-workflow.png" width="100%">
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/strict-clock-workflow.png" width="100%">
 
 ## Configuration
 
