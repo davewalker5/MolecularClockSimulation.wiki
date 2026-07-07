@@ -178,10 +178,10 @@ Optionally, the --distance-type argument selects the distance calculation to per
 
 Supported values are:
 
-| Distance Type | Description                                          |
-| ------------- | ---------------------------------------------------- |
-| hamming       | Counts the number of differing nucleotide positions. |
-| proportional  | Reports the proportion of differing positions.       |
-| jc69          | Applies the Jukes–Cantor substitution correction.    |
+| Distance Type | Description                                         |
+| ------------- | --------------------------------------------------- |
+| hamming       | Counts the number of differing nucleotide positions |
+| proportional  | Reports the proportion of differing positions       |
+| jc69          | Applies the Jukes–Cantor substitution correction    |
 
 If omitted, hamming is used by default.
