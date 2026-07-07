@@ -51,10 +51,15 @@ The relaxed clock engine complements the existing strict clock simulator, provid
 
 The project includes a reusable distance matrix calculator for analysing aligned DNA sequences.
 
-The calculator computes pairwise genetic distances between every sequence in a FASTA file and produces symmetric distance matrices suitable for downstream phylogenetic reconstruction. Two distance calculations are currently supported:
+The calculator computes pairwise genetic distances between every sequence in a FASTA file and produces symmetric distance matrices suitable for downstream phylogenetic reconstruction.
 
-- Hamming distance
-- Proportional distance (p-distance)
+Three distance calculations are currently supported:
+
+- **Hamming distance** — counts the number of differing nucleotide positions
+- **Proportional distance (p-distance)** — reports the proportion of differing positions
+- **Jukes–Cantor (JC69)** — applies a substitution correction to estimate the true evolutionary distance while accounting for multiple mutations at the same site
+
+Together these provide a progression from simple sequence comparison to the first model-based estimate of evolutionary divergence.
 
 Matrices are exported in both CSV and JSON formats, allowing them to be inspected directly or consumed programmatically by subsequent algorithms.
 
