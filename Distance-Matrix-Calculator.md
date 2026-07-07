@@ -4,10 +4,13 @@ The Distance Matrix Calculator generates pairwise genetic distance matrices from
 
 It is intended as a simple educational implementation that provides the first analytical step used by many phylogenetic reconstruction algorithms, including UPGMA.
 
-The calculator currently supports two commonly used distance measures:
+The calculator currently supports three commonly used distance measures:
 
 - Hamming distance
 - Proportional distance (p-distance)
+- Jukes–Cantor corrected evolutionary distance (JC69)
+
+Together these provide a progression from simple sequence comparison through to the first model-based estimate of evolutionary divergence.
 
 Results are written in both JSON and CSV formats for use by downstream tools or for inspection in spreadsheet software.
 
@@ -72,6 +75,45 @@ Unlike Hamming distance, proportional distance produces values between 0 and 1, 
 
 The proportional distance is also the simplest estimate of evolutionary divergence and is commonly used as the starting point for introductory phylogenetic algorithms.
 
+## Jukes–Cantor Distance (JC69)
+
+The Jukes–Cantor (1969) model extends the proportional distance by accounting for substitutions that are no longer directly observable.
+
+Over long periods of evolutionary time, a nucleotide position may mutate more than once. Simply counting the observed differences therefore underestimates the true number of substitution events that have occurred.
+
+The Jukes–Cantor model assumes:
+
+- Equal frequencies of the four nucleotides
+- Equal probability of every possible nucleotide substitution
+- A constant substitution rate across all sites
+
+Using these assumptions, the corrected evolutionary distance is calculated as:
+
+```text
+d = -3/4 × ln(1 - 4p/3)
+```
+
+where:
+
+- _p_ is the proportional distance
+- _d_ is the estimated substitutions per site
+
+For small values of _p_, the corrected distance is very similar to the proportional distance.
+
+As sequence divergence increases, however, the Jukes–Cantor correction becomes progressively larger because it compensates for substitutions that are hidden by multiple mutation events at the same nucleotide position.
+
+### Sequence Saturation
+
+The Jukes–Cantor model is only defined when:
+
+```text
+p < 0.75
+```
+
+As the observed proportion of differing sites approaches 75%, sequence information becomes saturated and it is no longer possible to estimate evolutionary distance reliably using this model.
+
+When saturation is reached, the calculator reports an infinite evolutionary distance.
+
 ## Distance Matrix Construction
 
 The calculated distances are stored in a square matrix with rows and columns representing taxa. Each cell contains the genetic distance between the corresponding pair of sequences.
@@ -103,11 +145,15 @@ Providing both formats allows the matrix to be inspected manually while remainin
 
 The Distance Matrix Calculator deliberately focuses on clarity rather than biological complexity.
 
-Only two simple distance measures are currently implemented, both of which are widely used in introductory phylogenetics.
+The supported distance measures form a natural progression:
 
-The calculator is designed as a reusable Python module with a lightweight command-line interface, allowing the same implementation to be used directly by future tree-building algorithms such as UPGMA.
+1. **Hamming distance** measures the absolute number of differing nucleotide positions
+2. **Proportional distance** normalises this by sequence length to estimate observed divergence
+3. **Jukes–Cantor** applies a simple evolutionary model to estimate the true number of substitutions per site
 
-Future releases may introduce more sophisticated evolutionary distance models, including substitution-corrected distances.
+The calculator is implemented as a reusable Python module with a lightweight command-line interface, allowing the same distance calculations to be reused directly by future phylogenetic reconstruction algorithms such as UPGMA.
+
+Future releases may introduce more sophisticated substitution models, including Kimura 2-Parameter (K80), HKY85 and General Time Reversible (GTR).
 
 ## Running the Calculator
 
