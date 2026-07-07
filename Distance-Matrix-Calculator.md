@@ -114,6 +114,12 @@ As the observed proportion of differing sites approaches 75%, sequence informati
 
 When saturation is reached, the calculator reports an infinite evolutionary distance.
 
+## Why apply a substitution model?
+
+The distances calculated directly from a sequence alignment (such as Hamming or proportional distance) represent the observed differences between sequences, not necessarily the true amount of evolutionary change. Over time, a single nucleotide position may undergo multiple substitutions. For example, a site might change from *A &rarr; G &rarr; A*, leaving no observable difference despite two mutations having occurred, or *A &rarr; G &rarr; T*, where two substitutions are observed as a single difference. As sequences diverge, these “hidden” substitutions become increasingly common, causing simple observed distances to underestimate the true evolutionary distance.
+
+Substitution models address this by applying a mathematical model of sequence evolution to the observed distances. Each model makes a different set of biological assumptions—for example, that all substitutions are equally likely (JC69), that transitions occur more frequently than transversions (K80), or that nucleotide frequencies differ (HKY85 and GTR). These assumptions lead to equations that estimate the expected number of substitutions per site, producing a distance matrix that more closely reflects the underlying evolutionary history. This corrected distance matrix can then be used as the input to phylogenetic reconstruction algorithms such as UPGMA or Neighbour Joining.
+
 ## Distance Matrix Construction
 
 The calculated distances are stored in a square matrix with rows and columns representing taxa. Each cell contains the genetic distance between the corresponding pair of sequences.
