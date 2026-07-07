@@ -174,4 +174,14 @@ The calculator can then be run as follows:
 python -m distancematrix --input "/path/to/sequences.fasta" --output "/path/to/output/folder"
 ```
 
-Optionally, the --distance-type argument can be used to specify the distance calculation. Accepted values are "hamming" and "proportional" and "hamming" is the default if not specified.
+Optionally, the --distance-type argument selects the distance calculation to perform.
+
+Supported values are:
+
+| Distance Type | Description                                          |
+| ------------- | ---------------------------------------------------- |
+| hamming       | Counts the number of differing nucleotide positions. |
+| proportional  | Reports the proportion of differing positions.       |
+| jc69          | Applies the Jukes–Cantor substitution correction.    |
+
+If omitted, hamming is used by default.
