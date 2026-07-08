@@ -30,7 +30,7 @@ The simulation is controlled by a JSON configuration file. This file defines the
 | tree.root_age       | Float   | The age assigned to the root of the tree. During calibration this determines the total evolutionary time from the common ancestor to each terminal taxon                              |
 | clock.model         | String  | Specifies the molecular clock model used during simulation. The strict clock engine supports only strict, meaning every lineage evolves at the same mutation rate                     |
 | clock.mutation_rate | Float   | The expected mutation rate per unit of evolutionary time. Higher values produce more substitutions along each branch                                                                  |
-| substitution.model  | String  | Defines the nucleotide substitution model used during sequence evolution. The strict clock engine supports the simple model, in which all nucleotide substitutions are equally likely |
+| substitution.model  | String  | Defines the nucleotide substitution model used during sequence evolution. The strict clock engine supports the simple model, with replacement bases weighted by the shared biology configuration |
 
 ## Example Configuration
 
@@ -109,7 +109,7 @@ This process is repeated recursively until every terminal taxon possesses its ow
 
 ## Mutation Model
 
-The strick clock engine implements a simple nucleotide substitution model.
+The strict clock engine implements a simple nucleotide substitution model.
 
 The probability that a nucleotide changes along a branch is calculated from:
 
@@ -118,7 +118,23 @@ The probability that a nucleotide changes along a branch is calculated from:
 
 using an exponential waiting-time model.
 
-Only substitutions are currently supported.
+Only substitutions are currently supported. Once a mutation occurs, the replacement base is selected by the shared transition/transversion-aware biology configuration in _data/config/biology.json_.
+
+```json
+{
+  "transition_weight": 1.0,
+  "transversion_weight": 1.0
+}
+```
+
+Transitions are substitutions within the same nucleotide class:
+
+- A &harr; G
+- C &harr; T
+
+Transversions are all other substitutions between A, C, G and T.
+
+The two weights are relative values. With equal weights, each of the three possible replacement bases remains equally likely, preserving the original simulator behaviour. Increasing `transition_weight` makes transition substitutions more likely after a mutation has already occurred. It does not change the mutation rate or the number of mutation opportunities along a branch.
 
 Insertions, deletions and more sophisticated substitution models are intentionally excluded from the strict clock engine in order to keep the simulation straightforward and easy to understand.
 
@@ -206,7 +222,7 @@ The simulator deliberately favours clarity over biological complexity.
 
 Its purpose is to produce datasets whose evolutionary history is completely known and reproducible.
 
-Future versions will extend the biological realism by introducing relaxed molecular clocks, alternative substitution models and multiple genes, while preserving the overall architecture established by the _strick clock_ engine.
+Future versions will extend the biological realism by introducing additional substitution models and multiple genes, while preserving the overall architecture established by the _strict clock_ engine.
 
 ## Running the Engine
 
