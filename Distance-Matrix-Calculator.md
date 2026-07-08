@@ -4,12 +4,13 @@ The Distance Matrix Calculator generates pairwise genetic distance matrices from
 
 It is intended as a simple educational implementation that provides the first analytical step used by many phylogenetic reconstruction algorithms, including UPGMA.
 
-The calculator currently supports four commonly used distance measures:
+The calculator currently supports five commonly used distance measures:
 
 - Hamming distance
 - Proportional distance (p-distance)
 - Jukes–Cantor corrected evolutionary distance (JC69)
 - Kimura two-parameter corrected evolutionary distance (K80)
+- Felsenstein 1981 corrected evolutionary distance (F81)
 
 Together these provide a progression from simple sequence comparison through to model-based estimates of evolutionary divergence.
 
@@ -152,11 +153,51 @@ The model is only defined when both logarithm arguments are positive:
 
 If either term is zero or negative, the calculator reports an infinite evolutionary distance because the observed divergence is too saturated for the K80 correction to estimate a finite value.
 
+## Felsenstein 1981 Distance (F81)
+
+The Felsenstein 1981 model extends JC69 by allowing unequal equilibrium nucleotide frequencies.
+
+Like JC69, F81 treats every substitution type as having the same underlying rate. Unlike JC69, it estimates the frequencies of A, C, G and T from each pairwise sequence comparison and uses those empirical frequencies in the correction.
+
+For two aligned DNA sequences, the calculator first estimates:
+
+```text
+piA, piC, piG, piT
+```
+
+from the bases pooled across both sequences. It then calculates:
+
+```text
+B = 1 - (piA^2 + piC^2 + piG^2 + piT^2)
+```
+
+The corrected evolutionary distance is:
+
+```text
+d = -B x ln(1 - p/B)
+```
+
+where:
+
+- _p_ is the proportional distance
+- _B_ is the unequal-frequency correction factor
+- _d_ is the estimated substitutions per site
+
+When all four nucleotide frequencies are equal, _B_ is 0.75 and the F81 equation becomes equivalent to the Jukes-Cantor correction.
+
+The model is only defined when:
+
+```text
+p < B
+```
+
+If the logarithm term is zero or negative, the calculator reports an infinite evolutionary distance because the observed divergence is too saturated for the F81 correction to estimate a finite value.
+
 ## Why apply a substitution model?
 
 The distances calculated directly from a sequence alignment (such as Hamming or proportional distance) represent the observed differences between sequences, not necessarily the true amount of evolutionary change. Over time, a single nucleotide position may undergo multiple substitutions. For example, a site might change from *A &rarr; G &rarr; A*, leaving no observable difference despite two mutations having occurred, or *A &rarr; G &rarr; T*, where two substitutions are observed as a single difference. As sequences diverge, these “hidden” substitutions become increasingly common, causing simple observed distances to underestimate the true evolutionary distance.
 
-Substitution models address this by applying a mathematical model of sequence evolution to the observed distances. Each model makes a different set of biological assumptions—for example, that all substitutions are equally likely (JC69), that transitions occur more frequently than transversions (K80), or that nucleotide frequencies differ (HKY85 and GTR). These assumptions lead to equations that estimate the expected number of substitutions per site, producing a distance matrix that more closely reflects the underlying evolutionary history. This corrected distance matrix can then be used as the input to phylogenetic reconstruction algorithms such as UPGMA or Neighbour Joining.
+Substitution models address this by applying a mathematical model of sequence evolution to the observed distances. Each model makes a different set of biological assumptions—for example, that all substitutions are equally likely and base frequencies are equal (JC69), that transitions occur more frequently than transversions (K80), or that nucleotide frequencies differ (F81). These assumptions lead to equations that estimate the expected number of substitutions per site, producing a distance matrix that more closely reflects the underlying evolutionary history. This corrected distance matrix can then be used as the input to phylogenetic reconstruction algorithms such as UPGMA or Neighbour Joining.
 
 ## Distance Matrix Construction
 
@@ -195,6 +236,7 @@ The supported distance measures form a natural progression:
 2. **Proportional distance** normalises this by sequence length to estimate observed divergence
 3. **Jukes–Cantor** applies a simple evolutionary model to estimate the true number of substitutions per site
 4. **Kimura two-parameter** separates transitions from transversions before applying a correction
+5. **Felsenstein 1981** allows unequal nucleotide frequencies while retaining equal substitution rates
 
 The calculator is implemented as a reusable Python module with a lightweight command-line interface, allowing the same distance calculations to be reused directly by future phylogenetic reconstruction algorithms such as UPGMA.
 
@@ -229,5 +271,6 @@ Supported values are:
 | proportional  | Reports the proportion of differing positions       |
 | jc69          | Applies the Jukes–Cantor substitution correction    |
 | k80           | Applies the Kimura two-parameter correction         |
+| f81           | Applies the Felsenstein 1981 correction             |
 
 If omitted, hamming is used by default.
