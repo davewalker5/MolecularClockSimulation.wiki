@@ -118,7 +118,7 @@ The probability that a nucleotide changes along a branch is calculated from:
 
 using an exponential waiting-time model.
 
-Only substitutions are currently supported. Once a mutation occurs, the replacement base is selected by the shared biology configuration in _data/config/biology.json_. This configuration combines transition/transversion weighting with equilibrium nucleotide frequencies.
+Only substitutions are currently supported. Once a mutation occurs, the replacement base is selected by the shared biology configuration in _data/config/biology.json_. This configuration combines GTR-style exchangeability rates with equilibrium nucleotide frequencies.
 
 ```json
 {
@@ -129,22 +129,29 @@ Only substitutions are currently supported. Once a mutation occurs, the replacem
     "C": 0.20,
     "G": 0.20,
     "T": 0.30
+  },
+  "exchangeability_rates": {
+    "A_C": 1.0,
+    "A_G": 1.0,
+    "A_T": 1.0,
+    "C_G": 1.0,
+    "C_T": 1.0,
+    "G_T": 1.0
   }
 }
 ```
 
-Transitions are substitutions within the same nucleotide class:
+The _exchangeability_rates_ values define relative substitution weights for each reversible nucleotide pair. When a mutation occurs, the target nucleotide is chosen using:
 
-- A &harr; G
-- C &harr; T
+```text
+exchangeability(source, target) x equilibrium_frequency(target)
+```
 
-Transversions are all other substitutions between A, C, G and T.
+This generalises the previous transition/transversion weighting and uses the same core idea as the GTR substitution model. If explicit exchangeability rates are omitted, the simulator derives HKY85-like defaults from _transition_weight_ and _transversion_weight_: A_G and C_T use the transition weight, while A_C, A_T, C_G and G_T use the transversion weight.
 
-The two substitution-class weights are relative values. Increasing _transition_weight_ makes transition substitutions more likely after a mutation has already occurred. It does not change the mutation rate or the number of mutation opportunities along a branch.
+The _equilibrium_frequencies_ values define the long-term target frequencies for A, C, G and T. The four values must be positive and sum to 1.0. With equal exchangeability rates and equal equilibrium frequencies, each of the three possible replacement bases remains equally likely, preserving the original simulator behaviour.
 
-The _equilibrium_frequencies_ values define the long-term target frequencies for A, C, G and T. The four values must be positive and sum to 1.0. After the current nucleotide is excluded, each remaining candidate base is weighted by its equilibrium frequency as well as by its transition or transversion weight. With equal transition/transversion weights and equal equilibrium frequencies, each of the three possible replacement bases remains equally likely, preserving the original simulator behaviour.
-
-Insertions, deletions and more sophisticated substitution models are intentionally excluded from the strict clock engine in order to keep the simulation straightforward and easy to understand.
+Insertions, deletions and full substitution-model inference are intentionally excluded from the strict clock engine in order to keep the simulation straightforward and easy to understand.
 
 ## Mutation Logging
 
