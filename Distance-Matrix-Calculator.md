@@ -4,13 +4,14 @@ The Distance Matrix Calculator generates pairwise genetic distance matrices from
 
 It is intended as a simple educational implementation that provides the first analytical step used by many phylogenetic reconstruction algorithms, including UPGMA.
 
-The calculator currently supports five commonly used distance measures:
+The calculator currently supports six commonly used distance measures:
 
 - Hamming distance
 - Proportional distance (p-distance)
 - Jukes–Cantor corrected evolutionary distance (JC69)
 - Kimura two-parameter corrected evolutionary distance (K80)
 - Felsenstein 1981 corrected evolutionary distance (F81)
+- Hasegawa-Kishino-Yano corrected evolutionary distance (HKY85)
 
 Together these provide a progression from simple sequence comparison through to model-based estimates of evolutionary divergence.
 
@@ -193,11 +194,60 @@ p < B
 
 If the logarithm term is zero or negative, the calculator reports an infinite evolutionary distance because the observed divergence is too saturated for the F81 correction to estimate a finite value.
 
+## Hasegawa-Kishino-Yano Distance (HKY85)
+
+The Hasegawa-Kishino-Yano 1985 model combines the two biological refinements introduced by K80 and F81.
+
+Like K80, HKY85 distinguishes between transitions and transversions. Like F81, it estimates empirical nucleotide frequencies from the pairwise sequence comparison rather than assuming that A, C, G and T are equally common.
+
+For two aligned DNA sequences, the calculator counts:
+
+```text
+P = transitions / sequence_length
+Q = transversions / sequence_length
+```
+
+It also estimates:
+
+```text
+piA, piC, piG, piT
+```
+
+from the bases pooled across both sequences. These frequencies are combined into the purine and pyrimidine frequency factor:
+
+```text
+B = 2 x (piA + piG) x (piC + piT)
+```
+
+The corrected evolutionary distance is:
+
+```text
+d = -B x ln(1 - P/B - Q) - 1/2 x (1 - B) x ln(1 - 2Q)
+```
+
+where:
+
+- _P_ is the observed transition proportion
+- _Q_ is the observed transversion proportion
+- _B_ is the unequal-frequency correction factor
+- _d_ is the estimated substitutions per site
+
+When the purine and pyrimidine frequencies are balanced, _B_ is 0.5 and the equation becomes equivalent to the Kimura two-parameter correction.
+
+The model is only defined when both logarithm arguments are positive:
+
+```text
+1 - P/B - Q > 0
+1 - 2Q > 0
+```
+
+If either term is zero or negative, the calculator reports an infinite evolutionary distance because the observed divergence is too saturated for the HKY85 correction to estimate a finite value.
+
 ## Why apply a substitution model?
 
 The distances calculated directly from a sequence alignment (such as Hamming or proportional distance) represent the observed differences between sequences, not necessarily the true amount of evolutionary change. Over time, a single nucleotide position may undergo multiple substitutions. For example, a site might change from *A &rarr; G &rarr; A*, leaving no observable difference despite two mutations having occurred, or *A &rarr; G &rarr; T*, where two substitutions are observed as a single difference. As sequences diverge, these “hidden” substitutions become increasingly common, causing simple observed distances to underestimate the true evolutionary distance.
 
-Substitution models address this by applying a mathematical model of sequence evolution to the observed distances. Each model makes a different set of biological assumptions—for example, that all substitutions are equally likely and base frequencies are equal (JC69), that transitions occur more frequently than transversions (K80), or that nucleotide frequencies differ (F81). These assumptions lead to equations that estimate the expected number of substitutions per site, producing a distance matrix that more closely reflects the underlying evolutionary history. This corrected distance matrix can then be used as the input to phylogenetic reconstruction algorithms such as UPGMA or Neighbour Joining.
+Substitution models address this by applying a mathematical model of sequence evolution to the observed distances. Each model makes a different set of biological assumptions—for example, that all substitutions are equally likely and base frequencies are equal (JC69), that transitions occur more frequently than transversions (K80), that nucleotide frequencies differ (F81), or that both transition bias and unequal nucleotide frequencies apply together (HKY85). These assumptions lead to equations that estimate the expected number of substitutions per site, producing a distance matrix that more closely reflects the underlying evolutionary history. This corrected distance matrix can then be used as the input to phylogenetic reconstruction algorithms such as UPGMA or Neighbour Joining.
 
 ## Distance Matrix Construction
 
@@ -237,10 +287,11 @@ The supported distance measures form a natural progression:
 3. **Jukes–Cantor** applies a simple evolutionary model to estimate the true number of substitutions per site
 4. **Kimura two-parameter** separates transitions from transversions before applying a correction
 5. **Felsenstein 1981** allows unequal nucleotide frequencies while retaining equal substitution rates
+6. **Hasegawa-Kishino-Yano 1985** combines transition/transversion bias with unequal nucleotide frequencies
 
 The calculator is implemented as a reusable Python module with a lightweight command-line interface, allowing the same distance calculations to be reused directly by future phylogenetic reconstruction algorithms such as UPGMA.
 
-Future releases may introduce more sophisticated substitution models, including HKY85 and General Time Reversible (GTR).
+Future releases may introduce more sophisticated substitution models, including TN93 and General Time Reversible (GTR).
 
 ## Running the Calculator
 
@@ -272,5 +323,6 @@ Supported values are:
 | jc69          | Applies the Jukes–Cantor substitution correction    |
 | k80           | Applies the Kimura two-parameter correction         |
 | f81           | Applies the Felsenstein 1981 correction             |
+| hky85         | Applies the Hasegawa-Kishino-Yano correction        |
 
 If omitted, hamming is used by default.
