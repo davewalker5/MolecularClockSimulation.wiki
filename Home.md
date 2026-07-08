@@ -53,13 +53,15 @@ The project includes a reusable distance matrix calculator for analysing aligned
 
 The calculator computes pairwise genetic distances between every sequence in a FASTA file and produces symmetric distance matrices suitable for downstream phylogenetic reconstruction.
 
-Three distance calculations are currently supported:
+Five distance calculations are currently supported:
 
 - **Hamming distance** — counts the number of differing nucleotide positions
 - **Proportional distance (p-distance)** — reports the proportion of differing positions
 - **Jukes–Cantor (JC69)** — applies a substitution correction to estimate the true evolutionary distance while accounting for multiple mutations at the same site
+- **Kimura two-parameter (K80)** — distinguishes transitions from transversions when correcting observed divergence
+- **Felsenstein 1981 (F81)** — allows unequal nucleotide frequencies when estimating corrected evolutionary distance
 
-Together these provide a progression from simple sequence comparison to the first model-based estimate of evolutionary divergence.
+Together these provide a progression from simple sequence comparison to increasingly flexible model-based estimates of evolutionary divergence.
 
 Matrices are exported in both CSV and JSON formats, allowing them to be inspected directly or consumed programmatically by subsequent algorithms.
 
