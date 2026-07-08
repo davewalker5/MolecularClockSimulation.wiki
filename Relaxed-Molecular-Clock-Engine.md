@@ -127,18 +127,26 @@ The Relaxed Clock Engine currently implements the same shared nucleotide substit
 - The ancestral nucleotide is replaced by another nucleotide from the configured alphabet.
 - The mutation is recorded.
 
-For the standard DNA alphabet, replacement bases are weighted by the shared biology configuration in _data/config/biology.json_.
+For the standard DNA alphabet, replacement bases are weighted by the shared biology configuration in _data/config/biology.json_. This configuration combines transition/transversion weighting with equilibrium nucleotide frequencies.
 
 ```json
 {
   "transition_weight": 1.0,
-  "transversion_weight": 1.0
+  "transversion_weight": 1.0,
+  "equilibrium_frequencies": {
+    "A": 0.30,
+    "C": 0.20,
+    "G": 0.20,
+    "T": 0.30
+  }
 }
 ```
 
 Transitions are A &harr; G and C &harr; T substitutions. Transversions are all other substitutions between A, C, G and T.
 
-The weights are relative probabilities used only after the relaxed-clock process has already decided that a mutation occurs. Increasing `transition_weight` makes transition substitutions more likely without changing branch duration, lineage rate or expected substitution counts. Equal transition and transversion weights preserve the previous uniform replacement behaviour.
+The substitution-class weights are relative probabilities used only after the relaxed-clock process has already decided that a mutation occurs. Increasing _transition_weight_ makes transition substitutions more likely without changing branch duration, lineage rate or expected substitution counts.
+
+The _equilibrium_frequencies_ values define the long-term target frequencies for A, C, G and T. The four values must be positive and sum to 1.0. After the current nucleotide is excluded, each remaining candidate base is weighted by its equilibrium frequency as well as by its transition or transversion weight. Equal transition/transversion weights and equal equilibrium frequencies preserve the previous uniform replacement behaviour.
 
 When a non-DNA alphabet is configured, the engine retains the original uniform replacement behaviour because transition and transversion classes are DNA-specific.
 
