@@ -6,12 +6,14 @@ It is intended as a simple educational implementation that provides the first an
 
 The calculator currently supports six commonly used distance measures:
 
-- Hamming distance
-- Proportional distance (p-distance)
-- Jukes–Cantor corrected evolutionary distance (JC69)
-- Kimura two-parameter corrected evolutionary distance (K80)
-- Felsenstein 1981 corrected evolutionary distance (F81)
-- Hasegawa-Kishino-Yano corrected evolutionary distance (HKY85)
+| Calculation                        | Characteristics                                                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Hamming distance                   | Counts the number of differing nucleotide positions                                                                                   |
+| Proportional distance (p-distance) | Reports the proportion of differing positions                                                                                         |
+| Jukes–Cantor (JC69)                | Applies a substitution correction to estimate the true evolutionary distance while accounting for multiple mutations at the same site |
+| Kimura two-parameter (K80)         | Distinguishes transitions from transversions when correcting observed divergence                                                      |
+| Felsenstein 1981 (F81)             | Allows unequal nucleotide frequencies when estimating corrected evolutionary distance                                                 |
+| Hasegawa-Kishino-Yano (HKY85)      | Combines unequal nucleotide frequencies with transition/transversion bias                                                             |
 
 Together these provide a progression from simple sequence comparison through to model-based estimates of evolutionary divergence.
 
