@@ -121,11 +121,26 @@ Future releases may introduce local clocks or uncorrelated relaxed clocks.
 
 ## Mutation Model
 
-The Relaxed Clock Engine currently implements the same simple nucleotide substitution model as the Strict Clock Engine. For each simulated substitution:
+The Relaxed Clock Engine currently implements the same shared nucleotide substitution model as the Strict Clock Engine. For each simulated substitution:
 
-* One nucleotide position is selected.
-* The ancestral nucleotide is replaced by another nucleotide from the configured alphabet.
-* The mutation is recorded.
+- One nucleotide position is selected.
+- The ancestral nucleotide is replaced by another nucleotide from the configured alphabet.
+- The mutation is recorded.
+
+For the standard DNA alphabet, replacement bases are weighted by the shared biology configuration in _data/config/biology.json_.
+
+```json
+{
+  "transition_weight": 1.0,
+  "transversion_weight": 1.0
+}
+```
+
+Transitions are A &harr; G and C &harr; T substitutions. Transversions are all other substitutions between A, C, G and T.
+
+The weights are relative probabilities used only after the relaxed-clock process has already decided that a mutation occurs. Increasing `transition_weight` makes transition substitutions more likely without changing branch duration, lineage rate or expected substitution counts. Equal transition and transversion weights preserve the previous uniform replacement behaviour.
+
+When a non-DNA alphabet is configured, the engine retains the original uniform replacement behaviour because transition and transversion classes are DNA-specific.
 
 The simulator currently models substitutions only. Insertions, deletions and more complex substitution models are intentionally excluded to keep the simulation easy to understand.
 
