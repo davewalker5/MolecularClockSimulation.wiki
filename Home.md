@@ -53,13 +53,16 @@ The project includes a reusable distance matrix calculator for analysing aligned
 
 The calculator computes pairwise genetic distances between every sequence in a FASTA file and produces symmetric distance matrices suitable for downstream phylogenetic reconstruction.
 
-Five distance calculations are currently supported:
+Six distance calculations are currently supported:
 
-- **Hamming distance** — counts the number of differing nucleotide positions
-- **Proportional distance (p-distance)** — reports the proportion of differing positions
-- **Jukes–Cantor (JC69)** — applies a substitution correction to estimate the true evolutionary distance while accounting for multiple mutations at the same site
-- **Kimura two-parameter (K80)** — distinguishes transitions from transversions when correcting observed divergence
-- **Felsenstein 1981 (F81)** — allows unequal nucleotide frequencies when estimating corrected evolutionary distance
+| Calculation                        | Characteristics                                                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Hamming distance                   | Counts the number of differing nucleotide positions                                                                                   |
+| Proportional distance (p-distance) | Reports the proportion of differing positions                                                                                         |
+| Jukes–Cantor (JC69)                | Applies a substitution correction to estimate the true evolutionary distance while accounting for multiple mutations at the same site |
+| Kimura two-parameter (K80)         | Distinguishes transitions from transversions when correcting observed divergence                                                      |
+| Felsenstein 1981 (F81)             | Allows unequal nucleotide frequencies when estimating corrected evolutionary distance                                                 |
+| Hasegawa-Kishino-Yano (HKY85)      | Combines unequal nucleotide frequencies with transition/transversion bias                                                             |
 
 Together these provide a progression from simple sequence comparison to increasingly flexible model-based estimates of evolutionary divergence.
 
