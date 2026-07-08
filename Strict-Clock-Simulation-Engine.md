@@ -118,12 +118,18 @@ The probability that a nucleotide changes along a branch is calculated from:
 
 using an exponential waiting-time model.
 
-Only substitutions are currently supported. Once a mutation occurs, the replacement base is selected by the shared transition/transversion-aware biology configuration in _data/config/biology.json_.
+Only substitutions are currently supported. Once a mutation occurs, the replacement base is selected by the shared biology configuration in _data/config/biology.json_. This configuration combines transition/transversion weighting with equilibrium nucleotide frequencies.
 
 ```json
 {
   "transition_weight": 1.0,
-  "transversion_weight": 1.0
+  "transversion_weight": 1.0,
+  "equilibrium_frequencies": {
+    "A": 0.30,
+    "C": 0.20,
+    "G": 0.20,
+    "T": 0.30
+  }
 }
 ```
 
@@ -134,7 +140,9 @@ Transitions are substitutions within the same nucleotide class:
 
 Transversions are all other substitutions between A, C, G and T.
 
-The two weights are relative values. With equal weights, each of the three possible replacement bases remains equally likely, preserving the original simulator behaviour. Increasing `transition_weight` makes transition substitutions more likely after a mutation has already occurred. It does not change the mutation rate or the number of mutation opportunities along a branch.
+The two substitution-class weights are relative values. Increasing _transition_weight_ makes transition substitutions more likely after a mutation has already occurred. It does not change the mutation rate or the number of mutation opportunities along a branch.
+
+The _equilibrium_frequencies_ values define the long-term target frequencies for A, C, G and T. The four values must be positive and sum to 1.0. After the current nucleotide is excluded, each remaining candidate base is weighted by its equilibrium frequency as well as by its transition or transversion weight. With equal transition/transversion weights and equal equilibrium frequencies, each of the three possible replacement bases remains equally likely, preserving the original simulator behaviour.
 
 Insertions, deletions and more sophisticated substitution models are intentionally excluded from the strict clock engine in order to keep the simulation straightforward and easy to understand.
 
