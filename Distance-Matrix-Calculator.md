@@ -4,13 +4,14 @@ The Distance Matrix Calculator generates pairwise genetic distance matrices from
 
 It is intended as a simple educational implementation that provides the first analytical step used by many phylogenetic reconstruction algorithms, including UPGMA.
 
-The calculator currently supports three commonly used distance measures:
+The calculator currently supports four commonly used distance measures:
 
 - Hamming distance
 - Proportional distance (p-distance)
 - Jukes–Cantor corrected evolutionary distance (JC69)
+- Kimura two-parameter corrected evolutionary distance (K80)
 
-Together these provide a progression from simple sequence comparison through to the first model-based estimate of evolutionary divergence.
+Together these provide a progression from simple sequence comparison through to model-based estimates of evolutionary divergence.
 
 Results are written in both JSON and CSV formats for use by downstream tools or for inspection in spreadsheet software.
 
@@ -114,6 +115,43 @@ As the observed proportion of differing sites approaches 75%, sequence informati
 
 When saturation is reached, the calculator reports an infinite evolutionary distance.
 
+## Kimura Two-Parameter Distance (K80)
+
+The Kimura two-parameter model extends model-based correction by distinguishing between two classes of nucleotide substitution.
+
+- **Transitions** are substitutions within the same nucleotide class: A &harr; G and C &harr; T.
+- **Transversions** are substitutions between nucleotide classes: all other A, C, G and T changes.
+
+Transitions often occur more frequently than transversions in real sequence evolution. K80 keeps the simple equal-base-frequency assumptions of JC69, but estimates distance from separate transition and transversion proportions.
+
+For two aligned DNA sequences, the calculator counts:
+
+```text
+P = transitions / sequence_length
+Q = transversions / sequence_length
+```
+
+The corrected evolutionary distance is:
+
+```text
+d = -1/2 × ln(1 - 2P - Q) - 1/4 × ln(1 - 2Q)
+```
+
+where:
+
+- _P_ is the observed transition proportion
+- _Q_ is the observed transversion proportion
+- _d_ is the estimated substitutions per site
+
+The model is only defined when both logarithm arguments are positive:
+
+```text
+1 - 2P - Q > 0
+1 - 2Q > 0
+```
+
+If either term is zero or negative, the calculator reports an infinite evolutionary distance because the observed divergence is too saturated for the K80 correction to estimate a finite value.
+
 ## Why apply a substitution model?
 
 The distances calculated directly from a sequence alignment (such as Hamming or proportional distance) represent the observed differences between sequences, not necessarily the true amount of evolutionary change. Over time, a single nucleotide position may undergo multiple substitutions. For example, a site might change from *A &rarr; G &rarr; A*, leaving no observable difference despite two mutations having occurred, or *A &rarr; G &rarr; T*, where two substitutions are observed as a single difference. As sequences diverge, these “hidden” substitutions become increasingly common, causing simple observed distances to underestimate the true evolutionary distance.
@@ -156,10 +194,11 @@ The supported distance measures form a natural progression:
 1. **Hamming distance** measures the absolute number of differing nucleotide positions
 2. **Proportional distance** normalises this by sequence length to estimate observed divergence
 3. **Jukes–Cantor** applies a simple evolutionary model to estimate the true number of substitutions per site
+4. **Kimura two-parameter** separates transitions from transversions before applying a correction
 
 The calculator is implemented as a reusable Python module with a lightweight command-line interface, allowing the same distance calculations to be reused directly by future phylogenetic reconstruction algorithms such as UPGMA.
 
-Future releases may introduce more sophisticated substitution models, including Kimura 2-Parameter (K80), HKY85 and General Time Reversible (GTR).
+Future releases may introduce more sophisticated substitution models, including HKY85 and General Time Reversible (GTR).
 
 ## Running the Calculator
 
@@ -189,5 +228,6 @@ Supported values are:
 | hamming       | Counts the number of differing nucleotide positions |
 | proportional  | Reports the proportion of differing positions       |
 | jc69          | Applies the Jukes–Cantor substitution correction    |
+| k80           | Applies the Kimura two-parameter correction         |
 
 If omitted, hamming is used by default.
