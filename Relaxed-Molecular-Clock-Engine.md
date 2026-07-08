@@ -127,7 +127,7 @@ The Relaxed Clock Engine currently implements the same shared nucleotide substit
 - The ancestral nucleotide is replaced by another nucleotide from the configured alphabet.
 - The mutation is recorded.
 
-For the standard DNA alphabet, replacement bases are weighted by the shared biology configuration in _data/config/biology.json_. This configuration combines transition/transversion weighting with equilibrium nucleotide frequencies.
+For the standard DNA alphabet, replacement bases are weighted by the shared biology configuration in _data/config/biology.json_. This configuration combines GTR-style exchangeability rates with equilibrium nucleotide frequencies.
 
 ```json
 {
@@ -138,19 +138,31 @@ For the standard DNA alphabet, replacement bases are weighted by the shared biol
     "C": 0.20,
     "G": 0.20,
     "T": 0.30
+  },
+  "exchangeability_rates": {
+    "A_C": 1.0,
+    "A_G": 1.0,
+    "A_T": 1.0,
+    "C_G": 1.0,
+    "C_T": 1.0,
+    "G_T": 1.0
   }
 }
 ```
 
-Transitions are A &harr; G and C &harr; T substitutions. Transversions are all other substitutions between A, C, G and T.
+The _exchangeability_rates_ values define relative substitution weights for each reversible nucleotide pair. When a mutation occurs, the target nucleotide is chosen using:
 
-The substitution-class weights are relative probabilities used only after the relaxed-clock process has already decided that a mutation occurs. Increasing _transition_weight_ makes transition substitutions more likely without changing branch duration, lineage rate or expected substitution counts.
+```text
+exchangeability(source, target) x equilibrium_frequency(target)
+```
 
-The _equilibrium_frequencies_ values define the long-term target frequencies for A, C, G and T. The four values must be positive and sum to 1.0. After the current nucleotide is excluded, each remaining candidate base is weighted by its equilibrium frequency as well as by its transition or transversion weight. Equal transition/transversion weights and equal equilibrium frequencies preserve the previous uniform replacement behaviour.
+This generalises the previous transition/transversion weighting and uses the same core idea as the GTR substitution model. If explicit exchangeability rates are omitted, the simulator derives HKY85-like defaults from _transition_weight_ and _transversion_weight_: A_G and C_T use the transition weight, while A_C, A_T, C_G and G_T use the transversion weight.
+
+The _equilibrium_frequencies_ values define the long-term target frequencies for A, C, G and T. The four values must be positive and sum to 1.0. Equal exchangeability rates and equal equilibrium frequencies preserve the previous uniform replacement behaviour.
 
 When a non-DNA alphabet is configured, the engine retains the original uniform replacement behaviour because transition and transversion classes are DNA-specific.
 
-The simulator currently models substitutions only. Insertions, deletions and more complex substitution models are intentionally excluded to keep the simulation easy to understand.
+The simulator currently models substitutions only. Insertions, deletions and full substitution-model inference are intentionally excluded to keep the simulation easy to understand.
 
 ## Mutation Logging
 
