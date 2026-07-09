@@ -1,6 +1,8 @@
 <img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/relaxed-clock-explorer-simulation.png" width="100%">
 
-A Python toolkit for simulating sequence evolution, exploring molecular clock models and implementing phylogenetic reconstruction algorithms from first principles.
+A Python toolkit for simulating sequence evolution, analysing evolutionary distances and exploring phylogenetic reconstruction algorithms from first principles.
+
+The project combines reusable simulation engines, analytical tools and interactive explorers to provide a complete educational workflow from molecular clock simulation through sequence analysis to phylogenetic tree reconstruction.
 
 ## Overview
 
@@ -11,6 +13,14 @@ This project explores the computational foundations of molecular clock analysis 
 The repository combines reusable simulation engines, command-line interfaces for generating synthetic datasets, and interactive explorers for experimenting with both strict and relaxed molecular clock models.
 
 The project is intended both as an educational resource and as a computational laboratory for investigating phylogenetic algorithms.
+
+## Explorer Workflow
+
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/explorer-workflow.png" width="100%">
+
+The interactive explorers guide users through the complete workflow of distance-based molecular phylogenetics, beginning with the simulation of an evolutionary history and concluding with reconstruction and comparison of an inferred phylogenetic tree.
+
+Each stage produces intermediate outputs that can be inspected, visualised and exported, allowing every step of the analysis pipeline to be explored independently.
 
 ## Current Features
 
@@ -51,6 +61,8 @@ The relaxed clock engine complements the existing strict clock simulator, provid
 
 The project includes a reusable distance matrix calculator for analysing aligned DNA sequences.
 
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/relaxed-clock-explorer-distance-matrix.png" width="100%">
+
 The calculator computes pairwise genetic distances between every sequence in a FASTA file and produces symmetric distance matrices suitable for downstream phylogenetic reconstruction.
 
 Six distance calculations are currently supported:
@@ -72,7 +84,28 @@ The calculator is implemented as a reusable Python module with a lightweight com
 
 ### Molecular Clock Explorers
 
-The project includes interactive Streamlit applications built directly on top of both simulation engines.
+The project includes interactive Streamlit applications built directly on top of both the strict and relaxed molecular clock simulation engines.
+
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/relaxed-clock-explorer-reconstruction.png" width="100%">
+
+Both explorers provide a complete interactive workflow for investigating molecular phylogenetics, allowing simulated datasets to be analysed immediately after generation.
+
+Each explorer includes:
+
+- Interactive molecular clock simulation
+- Visualisation of the simulated phylogenetic tree
+- FASTA and Newick inspection
+- Pairwise sequence comparison
+- Multiple evolutionary distance calculations
+- Interactive distance matrix heat-map
+- Distance correction analysis
+- UPGMA phylogenetic tree reconstruction
+- Side-by-side comparison of simulated and reconstructed trees
+- Export of simulation and analysis results
+
+The Strict Molecular Clock Explorer demonstrates evolution under a constant mutation rate, while the Relaxed Molecular Clock Explorer introduces lineage-specific rate variation and illustrates the consequences for downstream phylogenetic reconstruction.
+
+Together the explorers provide a complete educational environment for understanding how simulated DNA sequences are transformed into inferred evolutionary trees.
 
 #### Strict Molecular Clock Explorer
 
