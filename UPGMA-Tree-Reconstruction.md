@@ -124,7 +124,7 @@ These commands are correct for MacOS/Linux but may need modification for Windows
 Once the environment has been created and activated, run the tree reconstruction as follows:
 
 ```bash
-python -m phylogeny --input "/path/to/distance_matrix_hky85.json"
+python -m phylogeny --input "/path/to/distance_matrix_hky85.json" --method upgma
 ```
 
 When _--output_ is omitted, UPGMA writes the tree beside the input matrix and uses its _distance_metric_ value. The example creates _upgma_hky85.newick_. Use _--output /path/to/custom_tree.newick_ to override the destination.
