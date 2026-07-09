@@ -2,7 +2,7 @@
 
 UPGMA (Unweighted Pair Group Method with Arithmetic Mean) reconstructs a rooted phylogenetic tree from an existing distance matrix. Unlike the molecular clock simulators, it does not analyse DNA sequences directly. Instead, it works entirely from the estimated evolutionary distances between every pair of taxa.
 
-The algorithm repeatedly joins the two closest groups of taxa until only a single tree remains. Because each new group is positioned halfway between its descendants, the resulting tree is always rooted and ultrametric.
+The algorithm repeatedly joins the two closest groups of taxa until only a single tree remains. Because each new cluster is placed halfway along the evolutionary distance separating its child clusters, the resulting tree is always rooted and ultrametric.
 
 <img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/upgma-reconstruction.png" width="100%">
 
