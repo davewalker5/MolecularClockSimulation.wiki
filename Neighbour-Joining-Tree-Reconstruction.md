@@ -49,6 +49,7 @@ where:
 - **n** is the number of remaining taxa
 - **d(i,j)** is their observed distance
 - **r(i)** is the sum of distances from taxon *i* to every remaining taxon
+- **r(j)** is the sum of distances from taxon *j* to every remaining taxon
 
 The pair with the smallest Q value is selected for joining.
 
