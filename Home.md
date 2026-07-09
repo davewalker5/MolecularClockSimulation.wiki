@@ -99,7 +99,7 @@ Each explorer includes:
 - Multiple evolutionary distance calculations
 - Interactive distance matrix heat-map
 - Distance correction analysis
-- UPGMA phylogenetic tree reconstruction
+- UPGMA and Neighbor Joining phylogenetic tree reconstruction
 - Side-by-side comparison of simulated and reconstructed trees
 - Export of simulation and analysis results
 
