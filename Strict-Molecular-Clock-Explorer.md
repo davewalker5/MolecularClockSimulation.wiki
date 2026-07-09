@@ -1,22 +1,26 @@
 ## Overview 
 
-<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/strict-clock-explorer.png" width="100%">
-
 The **Strict Molecular Clock Explorer** provides an interactive environment for exploring the behaviour of the project's strict molecular clock simulation.
 
 Built on top of the strict clock simulation engine, the explorer allows simulation parameters to be adjusted interactively before generating a new evolutionary history with a single click. The resulting phylogenetic tree is displayed immediately, making it easy to experiment with different parameter combinations and develop an intuition for how the simulation behaves.
 
 The explorer complements the existing command-line interface rather than replacing it. Both interfaces use the same underlying simulation engine and produce identical evolutionary models.
 
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/strict-clock-explorer-simulation.png" width="100%">
+
 ## Features
 
 The explorer currently provides:
 
-- Interactive adjustment of simulation parameters
-- Generation of strict molecular clock simulations
-- Interactive visualisation of the resulting phylogenetic tree
-- Simulation summary statistics
-- Dark theme consistent with the Field Notes visual style
+- Interactive visualisation of the simulated phylogenetic tree
+- Integrated sequence analysis workspace
+- Pairwise sequence comparison
+- Multiple evolutionary distance models
+- Interactive distance matrix heat-map
+- Distance correction visualisation
+- Phylogenetic tree reconstruction
+- Comparison of simulated and reconstructed trees
+- Export of FASTA, Newick and analysis outputs
 
 The command-line interface remains the recommended approach for automated generation of FASTA and Newick outputs, while the explorer is intended for experimentation and learning.
 
@@ -61,6 +65,42 @@ Following each simulation the explorer displays a summary including:
 - Random seed
 
 This information provides a concise overview of the generated simulation and allows runs to be reproduced simply by reusing the same parameter set and random seed.
+
+## Analysis Workspace
+
+Following each simulation, the explorer provides an integrated analysis workspace that allows the simulated data to be explored from multiple perspectives.
+
+The analysis is organised into several tabs, each representing a different stage of the molecular phylogenetics workflow.
+
+### FASTA Sequences
+
+Displays the simulated DNA sequences for every taxon. These sequences represent the observed data from which evolutionary distances and phylogenetic trees are subsequently inferred.
+
+### Newick Output
+
+Displays the true simulated phylogenetic tree in standard Newick format, allowing comparison with reconstructed trees or export for use in external phylogenetic software.
+
+### Distance Analysis
+
+Calculates pairwise evolutionary distances directly from the simulated sequences.
+
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/strict-clock-explorer-distance-matrix.png" width="100%">
+
+The explorer allows different substitution models to be selected interactively, including Hamming distance, proportional distance and the implemented evolutionary correction models. Alongside the complete distance matrix, the explorer provides a detailed comparison of any selected pair of taxa, including observed substitutions, transition/transversion counts, corrected evolutionary distance and an explanation of the chosen substitution model.
+
+Interactive heat-map visualisation helps reveal clusters of closely related taxa and the overall structure of the distance matrix.
+
+### Reconstruction
+
+Reconstructs a phylogenetic tree from the estimated evolutionary distances using one of the implemented reconstruction algorithms.
+
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/strict-clock-explorer-reconstruction.png" width="100%">
+
+The reconstructed tree can be compared directly with the known simulated tree, allowing users to explore both the strengths and limitations of distance-based phylogenetic inference.
+
+### Downloads
+
+Provides convenient export of the generated simulation outputs for further analysis or use by external software.
 
 ## Relationship to the Command-Line Interface
 
