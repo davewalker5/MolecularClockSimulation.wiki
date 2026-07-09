@@ -89,10 +89,10 @@ UPGMA's greatest strength is also its greatest weakness. Because it always assum
 
 If one lineage evolves more rapidly than another, two unrelated taxa may appear more similar (or more different) simply because they accumulated substitutions at different rates.
 
-UPGMA cannot distinguish between:
+From the observed sequence distances alone, UPGMA cannot distinguish between:
 
 - Lineages that diverged earlier
-- Lineages that evolved faster
+- Lineages that accumulated substitutions more rapidly
 
 It therefore forces relaxed-clock data into a strict-clock explanation and the resulting topology may differ from the true evolutionary history.
 
