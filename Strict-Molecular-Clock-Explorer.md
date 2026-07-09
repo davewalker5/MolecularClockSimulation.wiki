@@ -92,11 +92,13 @@ Interactive heat-map visualisation helps reveal clusters of closely related taxa
 
 ### Reconstruction
 
-Reconstructs a phylogenetic tree from the estimated evolutionary distances using one of the implemented reconstruction algorithms.
+Reconstructs a phylogenetic tree from the estimated evolutionary distances using UPGMA or Neighbor Joining.
 
 <img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/strict-clock-explorer-reconstruction.png" width="100%">
 
 The reconstructed tree can be compared directly with the known simulated tree, allowing users to explore both the strengths and limitations of distance-based phylogenetic inference.
+
+UPGMA assumes a constant molecular clock and produces rooted trees. Neighbor Joining does not assume equal evolutionary rates and reconstructs an unrooted tree that is often more accurate when evolutionary rates differ.
 
 ### Downloads
 
