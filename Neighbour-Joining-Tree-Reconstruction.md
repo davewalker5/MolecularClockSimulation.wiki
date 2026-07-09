@@ -12,11 +12,11 @@ Imagine that every taxon initially forms its own cluster.
 
 The algorithm repeatedly performs five simple operations:
 
-1. Calculate how far every taxon lies from all remaining taxa.
-2. Identify the pair of taxa that are closest after accounting for those overall distances.
-3. Join that pair into a new internal node.
-4. Calculate the branch lengths from the new node to its children.
-5. Update the distance matrix to include the new cluster.
+1. Calculate how far every taxon lies from all remaining taxa
+2. Identify the pair of taxa that are closest after accounting for those overall distances
+3. Join that pair into a new internal node
+4. Calculate the branch lengths from the new node to its children
+5. Update the distance matrix to include the new cluster
 
 This process continues until only three clusters remain, allowing the final unrooted centre of the tree to be reconstructed.
 
@@ -81,9 +81,9 @@ Although exported as a three-child Newick root for convenience, this central nod
 
 Neighbour Joining performs well when:
 
-- evolutionary rates differ between lineages
-- evolutionary distances have been estimated accurately
-- the distance matrix captures the true evolutionary relationships reasonably well
+- Evolutionary rates differ between lineages
+- Evolutionary distances have been estimated accurately
+- The distance matrix captures the true evolutionary relationships reasonably well
 
 Unlike UPGMA, it does not require a strict molecular clock.
 
