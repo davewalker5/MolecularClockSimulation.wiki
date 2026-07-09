@@ -36,6 +36,7 @@ The simulation is controlled by a JSON configuration file. This file defines the
 
 ```json
 {
+  "clock_model": "strict",
   "sequence_length": 1000,
   "number_of_taxa": 8,
   "random_seed": 12345,
