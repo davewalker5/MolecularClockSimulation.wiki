@@ -1,10 +1,10 @@
 ## Overview 
 
-The **Strict Molecular Clock Explorer** provides an interactive environment for exploring the behaviour of the project's strict molecular clock simulation.
+The Strict Molecular Clock Explorer provides an interactive environment for exploring the project’s strict molecular clock simulation and the complete workflow from sequence evolution to phylogenetic reconstruction.
 
-Built on top of the strict clock simulation engine, the explorer allows simulation parameters to be adjusted interactively before generating a new evolutionary history with a single click. The resulting phylogenetic tree is displayed immediately, making it easy to experiment with different parameter combinations and develop an intuition for how the simulation behaves.
+Built on top of the strict clock simulation engine, the explorer allows simulation parameters to be adjusted interactively before generating a new evolutionary history with a single click. The resulting phylogenetic tree is displayed immediately, after which the simulated DNA sequences can be analysed using multiple evolutionary distance models, visualised as an interactive distance matrix and used to reconstruct phylogenetic trees with UPGMA or Neighbor Joining.
 
-The explorer complements the existing command-line interface rather than replacing it. Both interfaces use the same underlying simulation engine and produce identical evolutionary models.
+The explorer complements the existing command-line interface rather than replacing it. Both interfaces use the same underlying simulation, distance analysis and reconstruction modules, producing identical results while providing an interactive environment for experimentation and learning.
 
 <img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/strict-clock-explorer-simulation.png" width="100%">
 
