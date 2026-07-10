@@ -1,10 +1,10 @@
 ## Overview
 
-The **Relaxed Molecular Clock Explorer** provides an interactive environment for exploring the behaviour of the project's relaxed molecular clock simulation.
+The Relaxed Molecular Clock Explorer provides an interactive environment for exploring the project’s relaxed molecular clock simulation and the complete workflow from sequence evolution to phylogenetic reconstruction.
 
-Built on top of the Relaxed Molecular Clock Engine, the explorer allows simulation parameters to be adjusted interactively before generating a new evolutionary history with a single click. The resulting phylogenetic tree is displayed immediately, allowing the effects of lineage-specific mutation rates to be explored visually.
+Built on top of the Relaxed Molecular Clock Engine, the explorer allows simulation parameters to be adjusted interactively before generating a new evolutionary history with a single click. The resulting phylogenetic tree is displayed immediately, after which the simulated DNA sequences can be analysed using multiple evolutionary distance models, visualised as an interactive distance matrix and used to reconstruct phylogenetic trees with UPGMA or Neighbor Joining.
 
-Like the Strict Molecular Clock Explorer, this application complements the existing command-line interface rather than replacing it. Both interfaces use the same underlying simulation engine and produce identical evolutionary models.
+Like the Strict Molecular Clock Explorer, this application complements the existing command-line interface rather than replacing it. Both interfaces use the same underlying simulation, distance analysis and reconstruction modules, producing identical results while providing an interactive environment for experimentation and learning.
 
 <img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/relaxed-clock-explorer-simulation.png" width="100%">
 
