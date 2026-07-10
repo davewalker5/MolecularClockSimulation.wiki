@@ -59,9 +59,7 @@ If that ancestor is known to have existed:
 then one unit of evolutionary distance corresponds to:
 
 ```
-20 / 0.08
-=
-250 million years
+20 / 0.08 = 250 million years
 ```
 
 This value is the global scaling factor.
