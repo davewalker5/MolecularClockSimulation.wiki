@@ -1,14 +1,14 @@
 <img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/relaxed-clock-explorer-simulation.png" width="100%">
 
-A Python toolkit for simulating sequence evolution, analysing evolutionary distances and exploring phylogenetic reconstruction algorithms from first principles.
+A Python toolkit for simulating sequence evolution, estimating evolutionary distances, reconstructing phylogenetic trees and exploring molecular clock calibration from first principles.
 
-The project combines reusable simulation engines, analytical tools and interactive explorers to provide a complete educational workflow from molecular clock simulation through sequence analysis to phylogenetic tree reconstruction.
+The project combines reusable simulation engines, analytical tools and interactive explorers to provide a complete educational workflow from molecular clock simulation through sequence analysis and phylogenetic reconstruction to molecular clock calibration.
 
 ## Overview
 
 Molecular clocks use DNA sequence variation to estimate evolutionary relationships and divergence times between species.
 
-This project explores the computational foundations of molecular clock analysis by building the core algorithms from first principles. It includes simulation engines for generating synthetic evolutionary datasets, analytical tools for measuring genetic distance, interactive explorers for investigating molecular clock models, and implementations of phylogenetic reconstruction algorithms.
+This project explores the computational foundations of molecular clock analysis by building the core algorithms from first principles. It includes simulation engines for generating synthetic evolutionary datasets, analytical tools for estimating evolutionary distances, implementations of distance-based phylogenetic reconstruction algorithms, simple molecular clock calibration, and interactive explorers that integrate the complete workflow.
 
 The repository combines reusable simulation engines, command-line interfaces for generating synthetic datasets, and interactive explorers for experimenting with both strict and relaxed molecular clock models.
 
@@ -16,9 +16,9 @@ The project is intended both as an educational resource and as a computational l
 
 ## Explorer Workflow
 
-<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/explorer-workflow.png" width="100%">
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/generic-workflow.png" width="100%">
 
-The interactive explorers guide users through the complete workflow of distance-based molecular phylogenetics, beginning with the simulation of an evolutionary history and concluding with reconstruction and comparison of an inferred phylogenetic tree.
+The interactive explorers guide users through the complete workflow of distance-based molecular phylogenetics, beginning with simulation of an evolutionary history and progressing through evolutionary distance estimation, phylogenetic reconstruction and simple molecular clock calibration. When working with simulated datasets, reconstructed trees can also be compared directly with the known evolutionary history.
 
 Each stage produces intermediate outputs that can be inspected, visualised and exported, allowing every step of the analysis pipeline to be explored independently.
 
@@ -80,13 +80,30 @@ Together these provide a progression from simple sequence comparison to increasi
 
 Matrices are exported in both CSV and JSON formats, allowing them to be inspected directly or consumed programmatically by subsequent algorithms.
 
-The calculator is implemented as a reusable Python module with a lightweight command-line interface and forms the foundation for future phylogenetic reconstruction methods, beginning with UPGMA.
+The calculator is implemented as a reusable Python module with a lightweight command-line interface and forms the foundation for the project’s phylogenetic reconstruction and calibration tools.
+
+### Phylogenetic Tree Reconstruction
+
+The project includes reusable implementations of two classic distance-based phylogenetic reconstruction algorithms.
+
+- UPGMA reconstructs rooted phylogenetic trees under the assumption of a constant molecular clock
+- Neighbor Joining reconstructs unrooted trees without assuming equal evolutionary rates across all lineages
+
+Both algorithms operate directly on the estimated distance matrices produced by the distance calculator and export reconstructed phylogenies in standard Newick format for visualisation, comparison and downstream calibration.
+
+### Tree Calibration
+
+Tree reconstruction algorithms estimate relative evolutionary change rather than absolute geological time. The project includes a simple educational tree calibration module that converts reconstructed branch lengths into approximate divergence times using a single calibration point.
+
+Users specify two taxa and the estimated age of their most recent common ancestor. The reconstructed tree is then scaled using a single global molecular clock, producing a calibrated phylogeny with branch lengths expressed in millions of years together with calibration metadata describing the applied scaling factor.
+
+Although greatly simplified compared with modern Bayesian molecular dating software, the implementation demonstrates the central idea behind molecular clock calibration and completes the educational workflow from simulated sequence evolution to approximately dated phylogenetic trees.
 
 ### Molecular Clock Explorers
 
 The project includes interactive Streamlit applications built directly on top of both the strict and relaxed molecular clock simulation engines.
 
-<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/relaxed-clock-explorer-reconstruction.png" width="100%">
+<img src="https://github.com/davewalker5/MolecularClockSimulation/blob/main/diagrams/relaxed-clock-explorer-calibration.png" width="100%">
 
 Both explorers provide a complete interactive workflow for investigating molecular phylogenetics, allowing simulated datasets to be analysed immediately after generation.
 
@@ -101,11 +118,12 @@ Each explorer includes:
 - Distance correction analysis
 - UPGMA and Neighbor Joining phylogenetic tree reconstruction
 - Side-by-side comparison of simulated and reconstructed trees
+- Simple reconstructed tree calibration using a user-defined calibration point
 - Export of simulation and analysis results
 
 The Strict Molecular Clock Explorer demonstrates evolution under a constant mutation rate, while the Relaxed Molecular Clock Explorer introduces lineage-specific rate variation and illustrates the consequences for downstream phylogenetic reconstruction.
 
-Together the explorers provide a complete educational environment for understanding how simulated DNA sequences are transformed into inferred evolutionary trees.
+Together the explorers provide a complete educational environment for understanding how simulated DNA sequences are transformed into evolutionary distance estimates, reconstructed phylogenetic trees and, ultimately, approximate divergence times through molecular clock calibration.
 
 #### Strict Molecular Clock Explorer
 
